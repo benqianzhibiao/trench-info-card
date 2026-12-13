@@ -584,25 +584,29 @@ function parseWeiboStatusObject(st, urlStr, plat) {
     }
   }
 
-  let videoUrl = '';
+  const videoUrls = [];
+  const addWeiboVid = (raw) => {
+    const resolved = forceHttps(resolveUrl(raw, 'https://weibo.com/'));
+    if (resolved && !videoUrls.includes(resolved)) videoUrls.push(resolved);
+  };
   let poster = '';
   const pi = st.page_info;
   if (pi && (pi.type === 'video' || pi.media_info)) {
     const mi = pi.media_info || {};
     const urls = pi.urls || {};
-    videoUrl =
-      mi.stream_url_hd ||
-      mi.mp4_720p_mp4 ||
-      mi.mp4_hd_url ||
-      mi.stream_url ||
-      mi.mp4_sd_url ||
-      urls.mp4_720p_mp4 ||
-      urls.mp4_hd_mp4 ||
-      urls.mp4_ld_mp4 ||
-      '';
-    videoUrl = resolveUrl(videoUrl, 'https://weibo.com/');
-    poster = resolveUrl((pi.page_pic && pi.page_pic.url) || pi.page_pic || '', 'https://weibo.com/');
+    [
+      mi.stream_url_hd,
+      mi.mp4_720p_mp4,
+      mi.mp4_hd_url,
+      mi.stream_url,
+      mi.mp4_sd_url,
+      urls.mp4_720p_mp4,
+      urls.mp4_hd_mp4,
+      urls.mp4_ld_mp4,
+    ].forEach(addWeiboVid);
+    poster = forceHttps(resolveUrl((pi.page_pic && pi.page_pic.url) || pi.page_pic || '', 'https://weibo.com/'));
   }
+  const videoUrl = videoUrls[0] || '';
 
   const statsParts = [];
   if (st.attitudes_count != null) statsParts.push(`赞 ${formatCompactNum(st.attitudes_count)}`);
