@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>战壕信息解析卡</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <h1>战壕信息解析卡</h1>
+          <p class="subtitle">代币官网 5 大社媒悬浮信息解析卡</p>
+        </div>
+      </div>
+      <label class="switch" title="全局开关">
+        <input type="checkbox" id="toggle-enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="card current-site">
+      <div class="row">
+        <div>
+          <div class="label">当前看盘站点</div>
+          <div class="host" id="current-host">检测中…</div>
+        </div>
+        <button type="button" id="toggle-current-site" class="btn-pill" disabled>加载中</button>
+      </div>
+    </section>
+
+    <section class="card platforms">
+      <div class="row">
+        <span class="label">目标解析平台（点击开关）</span>
+        <span class="count" id="platform-count">5 / 5</span>
+      </div>
+      <div class="platform-grid" id="platform-grid"></div>
+    </section>
+
+    <section class="card settings">
+      <div class="row">
+        <div>
+          <div class="label">仅解析代币官网（Website）位</div>
+          <div class="hint">自动跳过页脚/导航和独立 X 社交图标</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-website-only" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <div>
+          <div class="label">悬停静音自动播放</div>
+          <div class="hint">移入卡片可一键开声、拖进度条</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-muted" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="range-row">
+        <div class="row">
+          <span class="label">悬停触发延迟</span>
+          <span class="mono-val" id="delay-value">240 ms</span>
+        </div>
+        <input type="range" id="hover-delay" min="120" max="600" step="20" value="240" />
+      </div>
+    </section>
+
+    <section class="card domains">
+      <div class="row">
+        <span class="label">生效看盘站白名单</span>
+        <span class="count" id="domain-count">0 个</span>
+      </div>
+
+      <form class="add-form" id="add-domain-form">
+        <input type="text" id="domain-input" placeholder="添加看盘站，例如 dextools.io" />
+        <button type="submit" class="btn-add">添加</button>
+      </form>
+
+      <div class="domain-list" id="domain-list"></div>
+    </section>
+
+    <section class="card parser-api">
+      <div class="row">
+        <span class="label">抖音 / 小红书视频解析接口</span>
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="mode-tab active" data-mode="tikhub">TikHub</button>
+          <button type="button" class="mode-tab" data-mode="custom">自定义 API</button>
+        </div>
+      </div>
+
+      <!-- TikHub 官方配置面板 -->
+      <form class="api-pane" id="tikhub-form">
+        <div class="hint">填入 TikHub API Key，即可免登悬浮播放抖音无水印视频与小红书笔记</div>
+        <div class="input-group">
+          <input type="password" id="tikhub-key-input" placeholder="粘贴 TikHub API Key (Bearer Token)" autocomplete="off" />
+          <button type="button" id="toggle-key-vis" class="btn-icon" title="显示/隐藏 Key">👁</button>
+        </div>
+        <div class="row">
+          <select id="tikhub-base-select" class="select-input">
+            <option value="https://api.tikhub.io">api.tikhub.io（国际默认）</option>
+            <option value="https://api.tikhub.dev">api.tikhub.dev（国内加速）</option>
+          </select>
+          <button type="button" id="test-tikhub-btn" class="btn-ghost">测试连接</button>
+          <button type="submit" class="btn-add">保存</button>
+        </div>
+        <div class="test-result" id="tikhub-test-result"></div>
+      </form>
+
+      <!-- 自定义第三方解析 API 配置面板 -->
+      <form class="api-pane hidden" id="parser-api-form">
+        <div class="hint">支持自建或第三方解析接口（含 {url} 占位符），自动适配常见 JSON 与 TikHub 结构</div>
+        <input type="text" id="parser-api-input" placeholder="https://api.example.com/parse?url={url}" />
+        <div class="add-form">
+          <input type="password" id="parser-token-input" placeholder="可选：Bearer Token / API Key" autocomplete="off" />
+          <button type="submit" class="btn-add">保存</button>
+        </div>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <button type="button" id="clear-cache-btn" class="btn-ghost">清空预览缓存</button>
+      <span class="status-msg" id="status-msg"></span>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
