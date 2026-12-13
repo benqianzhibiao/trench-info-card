@@ -2,7 +2,8 @@
   "manifest_version": 3,
   "name": "战壕信息解析卡",
   "short_name": "战壕解析卡",
-  "version": "1.1.0",
+  "version": "1.1",
+  "version_name": "v1.1",
   "description": "面向 Web3 看盘站的代币官网链接悬浮解析插件：精准解析微博、小红书、微信公众号、推特、抖音，支持内置视频静音自动播放与点击放大。",
   "permissions": [
     "storage",
